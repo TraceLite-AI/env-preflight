@@ -51,7 +51,7 @@ def plot_ab(summary_json: str, out_png: str) -> None:
             ax1.text(x[i] - w / 2, max(bv, bs) + 3.2, f"{bv:.1f}%", ha="center", va="bottom", fontsize=7.4, color="#334155", fontweight="bold", zorder=5)
         delta = pv - bv
         sign = "+" if delta >= 0 else ""
-        ax1.text(x[i] + w / 2, pv * 0.52, f"{pv:.1f}%\n{sign}{delta:.1f}pp", ha="center", va="center", fontsize=7.2, color="white", fontweight="bold", zorder=5)
+        ax1.text(x[i] + w / 2, pv * 0.52, f"{pv:.1f}%\n{sign}{delta:.1f}", ha="center", va="center", fontsize=7.2, color="white", fontweight="bold", zorder=5)
         ax1.text(x[i] + w / 2, ps + 3.0, f"{ps:.0f}%", ha="center", va="bottom", fontsize=7.6, color="#b45309", fontweight="bold", zorder=8)
 
     ax1.set_xticks(x)
