@@ -1,4 +1,4 @@
-"""Generate publication-grade A/B evaluation figure for env-preflight on Env-Arena-500."""
+"""Generate publication-grade A/B evaluation figure for env-preflight across 15 domains."""
 from __future__ import annotations
 
 import argparse
@@ -59,7 +59,7 @@ def plot_ab(summary_json: str, out_png: str) -> None:
     ax1.set_ylim(0, 114)
     ax1.set_ylabel("Pass Rate / Survival Rate (%)", fontsize=10, fontweight="bold", color="#1e293b")
     ax1.set_title(
-        f"A. Target Pass@1 & Survival P(T|B) by OS Layer\n(n={ov['n']}/{ov['tot']} Stratified Env-Arena Pairs · DeepSeek V4.1 Flash)",
+        f"A. Target Pass@1 & Survival P(T|B) by OS Layer\n(n={ov['n']}/{ov['tot']} Stratified 15-Domain Pairs · DeepSeek V4.1 Flash)",
         fontsize=10.5,
         fontweight="bold",
         color="#0f172a",

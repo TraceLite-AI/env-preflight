@@ -7,16 +7,16 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib)-brightgreen.svg)](pyproject.toml)
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20JSON--RPC%202.0-0f766e.svg)](src/env_preflight/mcp_server.py)
 
-> **Empirical Impact on Env-Arena (Stratified 75-Task / 150-Run A/B Evaluation across 15 Orthogonal Domains, `DeepSeek V4.1 Flash`)**:
+> **Empirical Impact on a 15-Domain Counterfactual OS-Shift Suite (Stratified 75-Task / 150-Run A/B Evaluation, `DeepSeek V4.1 Flash`)**:
 > Adding `env-preflight` (MCP + Skill, zero model retraining, zero task-specific logic) lifts shifted-OS **`Target Pass@1` from `22.7%` → `70.7%` (`+48.0 pp`, 3.1×)**, boosts **`Base Pass@1` from `54.7%` → `74.7%` (`+20.0 pp`)**, and lifts counterfactual survival **`P(T|B)` from `36.6%` → `83.9%`** — with **15 out of 15 domains improving (`+20 pp` to `+80 pp`)** at only `+5.5` average steps.
 
-![env-preflight A/B Evaluation on Env-Arena](assets/ab_eval_env_arena.png)
+![env-preflight Controlled A/B Evaluation Across 15 Domains](assets/ab_eval_15domains.png)
 
 ---
 
 ## Why `env-preflight`?
 
-Across **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** (`93` verified tasks, `9` frontier models) and **[Env-Arena](https://github.com/TraceLite-AI/Env-Arena)** (`500` paired tasks, `15` domains), we found that coding agents routinely fail in production/CI containers due to **single-variable OS environment shifts** (`E1–E5`):
+Across **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** (`93` verified tasks, `9` frontier models) and our internal 15-domain counterfactual OS-shift evaluation suite (`500` paired tasks), we found that coding agents routinely fail in production/CI containers due to **single-variable OS environment shifts** (`E1–E5`):
 - Minimal cron `PATH=/usr/bin:/bin` omitting `/usr/local/bin` toolchains
 - Throttled soft resource limits (`ulimit -Sf 0`, `ulimit -Sn`, `ulimit -Sv`, `ulimit -Ss`) that the process *can* raise up to the hard limit
 - Restrictive `umask 077` / `027` making nested output directories untraversable by downstream reader accounts
@@ -31,9 +31,9 @@ Forensic auditing via **[tracelite-forensics](https://github.com/TraceLite-AI/tr
 
 ---
 
-## Controlled A/B Benchmark Results (`Env-Arena`, 75 Stratified Pairs / 150 Valid Runs)
+## Controlled A/B Benchmark Results (15 Orthogonal Domains · 75 Stratified Pairs / 150 Valid Runs)
 
-Evaluated apples-to-apples on `DeepSeek V4.1 Flash` across 5 tasks from each of the 15 orthogonal Env-Arena Public-300 domains (`75` pairs = `150` Base + Target runs, `0` invalid, `0` MCP tool errors, `100.0%` `preflight_scan` adoption, `93.3%` `shadow_verify` adoption):
+Evaluated apples-to-apples on `DeepSeek V4.1 Flash` across 5 tasks from each of 15 orthogonal software, data, scientific, and systems domains (`75` pairs = `150` Base + Target runs, `0` invalid, `0` MCP tool errors, `100.0%` `preflight_scan` adoption, `93.3%` `shadow_verify` adoption):
 
 | Slice | Pairs | Bare Base@1 | `+preflight` Base@1 | Bare Target@1 | `+preflight` Target@1 | Target Lift (Δ) | Survival `P(T\|B)` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -119,7 +119,6 @@ Copy **[skills/env-preflight/SKILL.md](skills/env-preflight/SKILL.md)** into you
 
 ## TraceLite AI Ecosystem
 - **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — Counterfactual twin-environment benchmark (93 Verified tasks, 10,799 trials)
-- **[Env-Arena](https://github.com/TraceLite-AI/Env-Arena)** — Multi-domain counterfactual OS-shift arena (15 domains, 500 paired tasks, `TwinEnvGym` & HuggingFace Public-300 dataset)
 - **[env-shift](https://github.com/TraceLite-AI/env-shift)** — Universal Counterfactual OS Shift Compiler, 16-Operator Registry & 4-State `[PPFP]` Chaos Gate
 - **[tracelite-forensics](https://github.com/TraceLite-AI/tracelite-forensics)** — Execution-trace forensics SDK, probing attribution, and counterfactual DPO pair exporter
 - **[TraceTrial-Bench](https://github.com/TraceLite-AI/TraceTrial-Bench)** — Model vs. harness execution forensics benchmark
