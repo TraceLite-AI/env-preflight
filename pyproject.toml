@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "env-preflight"
+version = "0.1.0"
+description = "Zero-dependency pre-flight OS reconnaissance, anomaly diffing, and shadow verification for coding agents (CLI + MCP Server + Agent Skill)."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "TraceLite AI", email = "contact@tracelite.ai"}]
+requires-python = ">=3.8"
+keywords = ["ai-agents", "coding-agents", "mcp", "devops", "posix", "sandbox", "reliability", "preflight"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://tracelite.ai"
+Repository = "https://github.com/TraceLite-AI/env-preflight"
+Issues = "https://github.com/TraceLite-AI/env-preflight/issues"
+
+[project.scripts]
+env-preflight = "env_preflight.cli:main"
+env-preflight-mcp = "env_preflight.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
